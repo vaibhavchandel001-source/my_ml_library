@@ -1,1 +1,1 @@
-from .Linear_Regression import LinearRegression
+from .linear_regression import LinearRegression
