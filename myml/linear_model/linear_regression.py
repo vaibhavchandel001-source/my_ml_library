@@ -1,30 +1,32 @@
 import numpy as np
 
 class LinearRegression :
-    def __init__(self,learning_rate, iteration, w =0,b =0):
+    def __init__(self,learning_rate, iteration):
         self.learning_rate = learning_rate
         self.iteration = iteration
-        self.w = w
-        self.b = b
+        self.w = None
+        self.b = 0
     
     def fit(self,x,y):
-        n = len(x)
+        
+        n , n_feature = x.shape
+        self.w = np.zeros(n_feature)
         
         for i in range(self.iteration):
-            error = y - self.w*x - self.b
+            error = x@self.w + self.b - y
         
-            dw = -(2/n)*np.sum(error*x)
+            dw = (2/n)*(x.T@error)
             
-            db = -(2/n)*np.sum(error)
+            db = (2/n)*np.sum(error)
             
             self.w -= self.learning_rate*dw
             
             self.b -= self.learning_rate*db
             
         return self
-    
+
     def predict(self,x):
-        return self.w*x +self.b
-    
+        return x@self.w + self.b
+
     def mse(self,y_true,y_pred):
         return np.mean((y_pred-y_true)**2)
