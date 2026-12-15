@@ -11,7 +11,7 @@ def binary_cross_entory(y,y_pred):
     )
 
 class LogisticRegression:
-    def ___init__(self,alpha,iteration):
+    def __init__(self,alpha,iteration):
         self.alpha = alpha
         self.iteration = iteration
         self.w = None
@@ -25,14 +25,14 @@ class LogisticRegression:
         self.w = np.zeros(n_feature)
         self.b = 0
         
-        for i in range(n_feature):
+        for i in range(self.iteration):
             
             error = sigmoid(x@self.w + self.b) - y
             dw = (1/n)*(x.T@error)
-            db = (1/n)*(error)
+            db = (1/n)*np.sum(error)
             
-            w -= self.alpha*dw
-            b -= self.alpha*db
+            self.w -= self.alpha*dw
+            self.b -= self.alpha*db
         
         return self
     
