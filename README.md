@@ -41,7 +41,7 @@ my_ml_library/
 ## Installation
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/vaibhavchandel001-source/my_ml_library.git
 cd my_ml_library
 pip install -r requirements.txt
 ```
