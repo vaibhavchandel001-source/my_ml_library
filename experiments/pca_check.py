@@ -10,7 +10,7 @@ x,y = make_classification(n_samples= 400,
                           n_redundant= 1,
                           random_state= 42)
 
-my_model = PCA(3)
+my_model = PCA(6)
 x_reduced = my_model.fit_transform(x)
 
 sk_model = skPCA(n_components=3)

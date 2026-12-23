@@ -1,9 +1,9 @@
 import numpy as np
 
 class Ridge:
-    def __init__(self,alpha,lamda,iteration):
+    def __init__(self,learning_rate = 0.1,alpha = 0.1,iteration = 1000):
+        self.learning_rate = learning_rate
         self.alpha = alpha
-        self.lamda = lamda
         self.iteration = iteration
         self.w = None
         self.b = None
@@ -15,10 +15,10 @@ class Ridge:
         
         for i in range(self.iteration):
             error = x@self.w + self.b - y
-            dw = (2/n)*(x.T@error) + 2* self.lamda*self.w
+            dw = (2/n)*(x.T@error) + 2* self.alpha*self.w
             db = (2/n)*np.sum(error)
-            self.w -= self.alpha*dw
-            self.b -= self.alpha*db
+            self.w -= self.learning_rate*dw
+            self.b -= self.learning_rate*db
         
         return self
     

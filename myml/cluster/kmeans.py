@@ -17,7 +17,7 @@ class KMeans:
 
         return x[indices]
     
-    def kmeans_plus_plus(self,x,rng):
+    def kmeans_plus_plus(self, x, rng):
         first_index = rng.choice(len(x))
 
         centroids = [x[first_index]]
@@ -57,8 +57,8 @@ class KMeans:
 
             centroids.append(x[next_index])
             selected_indices.append(next_index)
-            return np.array(centroids)
-        
+
+        return np.array(centroids)    
     
     def initialize_centroid(self,x):
         rng = np.random.default_rng(self.random_state)
@@ -95,23 +95,58 @@ class KMeans:
             inertia += np.sum(np.sum((self.centroids[cluster]- centroid_data)**2, axis= 1),axis =0)
         return inertia
     
-    def fit(self,x):
-        x= np.asarray(x)
+    def fit(self, x):
+        x = np.asarray(x)
+
+        if x.ndim != 2:
+            raise ValueError("X must be a 2D array.")
+
+        if x.shape[0] == 0:
+            raise ValueError("X must contain at least one sample.")
+
+        if x.shape[1] == 0:
+            raise ValueError("X must contain at least one feature.")
+
+        if not np.issubdtype(x.dtype, np.number):
+            raise ValueError("X must contain numeric values.")
+
+        if not np.all(np.isfinite(x)):
+            raise ValueError("X must contain finite values.")
+
+        if isinstance(self.k, (bool, np.bool_)) or not isinstance(
+            self.k, (int, np.integer)
+        ):
+            raise ValueError("k must be an integer.")
+
+        if self.k < 1:
+            raise ValueError("k must be at least 1.")
+
+        if self.k > len(x):
+            raise ValueError("k cannot exceed the number of samples.")
+
+        if self.init not in ("random", "kmeans++"):
+            raise ValueError("init must be 'random' or 'kmeans++'.")
+
         self.initialize_centroid(x)
-        
+
         for i in range(self.max_iter):
             old_centroid = self.centroids.copy()
+
             label = self.assign_cluster(x)
-            
-            self.update_centroid(x,label)
-            centroid_shift = np.max(np.linalg.norm(old_centroid - self.centroids,axis = 1))
+            self.update_centroid(x, label)
+
+            centroid_shift = np.max(
+                np.linalg.norm(old_centroid - self.centroids, axis=1)
+            )
+
             if centroid_shift < self.tol:
                 break
-            
+
         self.labels_ = self.assign_cluster(x)
-        self.inertia_ = self.calculate_inertia(x,self.labels_)
+        self.inertia_ = self.calculate_inertia(x, self.labels_)
+
         return self
-    
+
     def predict(self, x):
         x = np.asarray(x)
 
