@@ -1,5 +1,7 @@
-# Virtual environment
+# Virtual environments
 .venv/
+test_env/
+venv/
 
 # Python cache
 __pycache__/
@@ -8,13 +10,14 @@ __pycache__/
 # Testing
 .pytest_cache/
 
-# Jupyter notebooks
-.ipynb_checkpoints/
-
-# Build files
+# Build artifacts
 build/
-dist/
 *.egg-info/
+dist/
 
-# IDE settings
-.idea/
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
